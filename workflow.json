@@ -1,0 +1,78 @@
+{
+  "nodes": [
+    {
+      "id": "user_input",
+      "type": "Input",
+      "label": "User Query",
+      "nodeCategory": "input",
+      "position": {
+        "x": 100,
+        "y": 200
+      }
+    },
+    {
+      "id": "knowledge_search_agent",
+      "type": "Agent",
+      "label": "Knowledge Search Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6971ef5f1d92f5e2dd22c662",
+      "agent_name": "Knowledge Search Agent",
+      "has_knowledge_base": true,
+      "rag_id": "6971ef4d57f90ab8a46eaac4",
+      "rag_name": "knowledgesearchpdfsru1x",
+      "position": {
+        "x": 400,
+        "y": 200
+      }
+    },
+    {
+      "id": "search_response",
+      "type": "Output",
+      "label": "Search Results",
+      "nodeCategory": "end",
+      "position": {
+        "x": 700,
+        "y": 200
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "user_input",
+      "target": "knowledge_search_agent"
+    },
+    {
+      "source": "knowledge_search_agent",
+      "target": "search_response"
+    }
+  ],
+  "metadata": {
+    "app_name": "Knowledge Search Application",
+    "app_description": "PDF document search application with RAG-powered knowledge retrieval",
+    "created_at": "2026-01-22T00:00:00Z",
+    "agents": [
+      {
+        "agent_id": "6971ef5f1d92f5e2dd22c662",
+        "agent_name": "Knowledge Search Agent",
+        "agent_type": "Single",
+        "provider": "OpenAI",
+        "model": "gpt-4.1",
+        "temperature": 0.3,
+        "top_p": 1,
+        "has_knowledge_base": true,
+        "rag_id": "6971ef4d57f90ab8a46eaac4",
+        "rag_name": "knowledgesearchpdfsru1x",
+        "response_schema_file": "response_schemas/knowledge_search_agent_response.json"
+      }
+    ],
+    "knowledge_bases": [
+      {
+        "rag_id": "6971ef4d57f90ab8a46eaac4",
+        "rag_name": "knowledgesearchpdfsru1x",
+        "name": "Knowledge Search PDFs",
+        "description": "Knowledge base for storing and retrieving information from user-uploaded PDF documents",
+        "used_by_agents": ["6971ef5f1d92f5e2dd22c662"]
+      }
+    ]
+  }
+}
